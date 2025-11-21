@@ -26,3 +26,39 @@ Run the hello script:
 python hello.py
 ```
 
+## Testing
+
+Run the test suite using pytest:
+```bash
+pytest
+```
+
+To run tests with verbose output:
+```bash
+pytest -v
+```
+
+## Backend API
+
+The project includes a FastAPI backend server.
+
+### Setup
+
+Install backend dependencies:
+```bash
+pip install -r backend/requirements.txt
+```
+
+### Running
+
+Start the FastAPI server:
+```bash
+uvicorn app.main:app --reload --port 8000 --app-dir backend/app
+```
+
+The API will be available at `http://localhost:8000`
+
+### Endpoints
+
+- `GET /v1/health` - Health check endpoint returning `{"status":"ok"}`
+- `POST /v1/echo` - Echo endpoint that accepts `{"text": str, "count": int}` and returns the text repeated count times
